@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate light and dark editorial SVG plates for the Glitter Pixely GitHub profile."""
+"""Generate light and dark pastel stationery SVG plates for the Glitter Pixely GitHub profile."""
 
 from __future__ import annotations
 
@@ -48,12 +48,6 @@ FONT = {
     "7": ["#####", "....#", "...#.", "..#..", "..#..", "..#..", "..#.."],
     "8": [".###.", "#...#", "#...#", ".###.", "#...#", "#...#", ".###."],
     "9": [".###.", "#...#", "#...#", ".####", "....#", "...#.", ".##.."],
-    "!": ["..#..", "..#..", "..#..", "..#..", "..#..", ".....", "..#.."],
-    "'": ["..#..", "..#..", ".....", ".....", ".....", ".....", "....."],
-    "&": [".##..", "#..#.", "#.#..", ".#...", "#.#.#", "#..#.", ".##.#"],
-    "-": [".....", ".....", ".....", "#####", ".....", ".....", "....."],
-    "/": ["....#", "....#", "...#.", "..#..", ".#...", "#....", "#...."],
-    ".": [".....", ".....", ".....", ".....", ".....", ".##..", ".##.."],
     " ": [".....", ".....", ".....", ".....", ".....", ".....", "....."],
 }
 
@@ -158,12 +152,21 @@ def rect_elements(
     )
 
 
-def build_lockup_parts() -> tuple[int, int, list[tuple[int, int, int, int]], list[tuple[int, int, int, int]]]:
-    """Build horizontal lockup (68x20 units), splitting base pixels from the 3x3 glint."""
-    ic_base = Grid().blit(STAR_LG, 0, 5).blit(STAR_MD, 13, 0)
-    ic_glint = Grid().blit(STAR_SM, 16, 11)
+def build_lockup_layers() -> tuple[
+    int,
+    int,
+    list[tuple[int, int, int, int]],
+    list[tuple[int, int, int, int]],
+    list[tuple[int, int, int, int]],
+    list[tuple[int, int, int, int]],
+]:
+    """Build horizontal lockup (68x20 units), split into lg star, md star, sm glint, and wordmark."""
+    g_lg = Grid().blit(STAR_LG, 0, 5)
+    g_md = Grid().blit(STAR_MD, 13, 0)
+    g_sm = Grid().blit(STAR_SM, 16, 11)
+
     ic_full = Grid()
-    ic_full.on = ic_base.on | ic_glint.on
+    ic_full.on = g_lg.on | g_md.on | g_sm.on
     ic_full = ic_full.normalized()
 
     wm = Grid()
@@ -186,305 +189,570 @@ def build_lockup_parts() -> tuple[int, int, list[tuple[int, int, int, int]], lis
     w = x1 - x0 + 1
     h = y1 - y0 + 1
 
-    glint_pts = {(x - x0, y + dy - y0) for x, y in ic_glint.on}
-    all_pts = {(x - x0, y - y0) for x, y in combined.on}
-    base_pts = all_pts - glint_pts
+    lg_pts = {(x - x0, y + dy - y0) for x, y in g_lg.on}
+    md_pts = {(x - x0, y + dy - y0) for x, y in g_md.on}
+    sm_pts = {(x - x0, y + dy - y0) for x, y in g_sm.on}
+    wm_pts = {(x + ic_full.w + gap - x0, y - y0) for x, y in wm.on}
 
-    return w, h, merge_rects(base_pts, w, h), merge_rects(glint_pts, w, h)
+    return (
+        w,
+        h,
+        merge_rects(lg_pts, w, h),
+        merge_rects(md_pts, w, h),
+        merge_rects(sm_pts, w, h),
+        merge_rects(wm_pts, w, h),
+    )
 
 
 THEMES = {
     "light": {
-        "bg": "#F6F2E9",
-        "bg_alt": "#EAE3D3",
-        "ink": "#141311",
-        "body": "#3E3A34",
-        "muted": "#746E62",
-        "rule": "#CEC7B7",
-        "rule_soft": "#DFD8C8",
-        "btn_bg": "#141311",
-        "btn_fg": "#F6F2E9",
-        "btn_rule": "#35322D",
+        "card": "#FFFDFB",
+        "cream": "#FFF9F2",
+        "outline": "#68535B",
+        "ink": "#4E3D44",
+        "body": "#78636C",
+        "muted": "#98828B",
+        "dash": "#DECBD4",
+        # Dot grids
+        "dot_pink": "#ECD6DF",
+        "dot_lav": "#DFD8EE",
+        "dot_mint": "#D3E9DC",
+        "dot_butter": "#EFE3BE",
+        # Sakura Blush (Video / Cinema)
+        "pink_tab": "#F9D8E2",
+        "pink_shadow": "#F4DCE3",
+        "pink_soft": "#FDF2F5",
+        "pink_fill": "#FCE5EC",
+        "pink_stroke": "#ECCAD4",
+        "pink_dot": "#F19EB9",
+        "pink_ink": "#5A444D",
+        # Dreamy Lavender (Music / Sound)
+        "lav_tab": "#E5DCF9",
+        "lav_shadow": "#E3DBF5",
+        "lav_soft": "#F6F2FD",
+        "lav_fill": "#EDE6FC",
+        "lav_stroke": "#DDD3F2",
+        "lav_dot": "#B7A2EA",
+        "lav_ink": "#4F4363",
+        # Matcha Mint (Worlds / Visuals)
+        "mint_tab": "#D7EFE2",
+        "mint_shadow": "#D8ECE1",
+        "mint_soft": "#EFF9F3",
+        "mint_fill": "#E2F4EA",
+        "mint_stroke": "#C5E6D2",
+        "mint_dot": "#8BCFA9",
+        "mint_ink": "#3F594B",
+        # Butter Cream (Sparkles / Ethos)
+        "butter_tab": "#FCECB7",
+        "butter_shadow": "#F3E6BE",
+        "butter_soft": "#FFF9E6",
+        "butter_fill": "#FDF0C4",
+        "butter_stroke": "#ECE0B9",
+        "butter_dot": "#EBC65E",
+        "butter_ink": "#5E4F32",
+        # Peach accent (Washi & details)
+        "peach_fill": "#FCE9DD",
+        "peach_stroke": "#EFCDB8",
+        "peach_dot": "#F1AE8B",
+        # Strawberry matcha vignette accents
+        "matcha_top": "#C9E4B8",
+        "berry_bot": "#F5A8B8",
+        "berry_dot": "#D86D84",
+        "pot_fill": "#F7D9D2",
+        "leaf_fill": "#B5D8A7",
+        # CTA button
+        "cta_bg": "#ECE6FA",
+        "cta_shadow": "#DCD1F2",
+        "cta_stroke": "#68535B",
+        "cta_circle": "#FFFDF9",
+        "cta_ink": "#4F4363",
     },
     "dark": {
-        "bg": "#131312",
-        "bg_alt": "#1D1C19",
-        "ink": "#F3EFE6",
-        "body": "#C4BEB2",
-        "muted": "#857F73",
-        "rule": "#2D2B27",
-        "rule_soft": "#22201D",
-        "btn_bg": "#F3EFE6",
-        "btn_fg": "#131312",
-        "btn_rule": "#CFC8B8",
+        "card": "#1E1926",
+        "cream": "#262030",
+        "outline": "#9A86A6",
+        "ink": "#FBF3F6",
+        "body": "#D3C6D6",
+        "muted": "#A393A8",
+        "dash": "#574863",
+        # Dot grids
+        "dot_pink": "#3A2C3B",
+        "dot_lav": "#312A42",
+        "dot_mint": "#253835",
+        "dot_butter": "#3B3427",
+        # Sakura Blush
+        "pink_tab": "#4A2E3E",
+        "pink_shadow": "#2C1D28",
+        "pink_soft": "#2B202A",
+        "pink_fill": "#3D2735",
+        "pink_stroke": "#6F485E",
+        "pink_dot": "#F8ADC6",
+        "pink_ink": "#FDE3EC",
+        # Dreamy Lavender
+        "lav_tab": "#3D3258",
+        "lav_shadow": "#231D34",
+        "lav_soft": "#262137",
+        "lav_fill": "#352C4E",
+        "lav_stroke": "#635389",
+        "lav_dot": "#CBB6FA",
+        "lav_ink": "#EFE8FF",
+        # Matcha Mint
+        "mint_tab": "#2B443C",
+        "mint_shadow": "#1A2A26",
+        "mint_soft": "#1F2E2A",
+        "mint_fill": "#283D36",
+        "mint_stroke": "#4B7366",
+        "mint_dot": "#9CE0BA",
+        "mint_ink": "#DFF7EA",
+        # Butter Cream
+        "butter_tab": "#4B3F24",
+        "butter_shadow": "#2B2418",
+        "butter_soft": "#2D271C",
+        "butter_fill": "#423721",
+        "butter_stroke": "#79673E",
+        "butter_dot": "#F7DC82",
+        "butter_ink": "#FFF2C7",
+        # Peach accent
+        "peach_fill": "#3E2C27",
+        "peach_stroke": "#775549",
+        "peach_dot": "#F6BC9C",
+        # Strawberry matcha vignette accents
+        "matcha_top": "#77A97C",
+        "berry_bot": "#D57891",
+        "berry_dot": "#F7B3C5",
+        "pot_fill": "#6B4C54",
+        "leaf_fill": "#86B889",
+        # CTA button
+        "cta_bg": "#3D3258",
+        "cta_shadow": "#231D34",
+        "cta_stroke": "#CBB6FA",
+        "cta_circle": "#1E1926",
+        "cta_ink": "#FBF3F6",
     },
 }
 
 COMMON_CSS = (
     ".serif{font-family:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,ui-serif,serif;}"
-    ".sans{font-family:-apple-system,BlinkMacSystemFont,'Inter','Helvetica Neue',Arial,sans-serif;}"
+    ".sans{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Hiragino Sans','Helvetica Neue',Arial,sans-serif;}"
     ".mono{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;}"
 )
 
 
-def build_hero(theme_name: str, t: dict[str, str]) -> str:
-    lw, lh, base_rects, glint_rects = build_lockup_parts()
-    assert (lw, lh) == (68, 20), f"Unexpected lockup dims {(lw, lh)}"
-    scale = 5
-
-    # Pixel-astroid blueprint study: astroid(11, e=0.6) -> 23x23 units at scale=4 (92x92 px)
-    R = 11
-    study_rows = astroid(R, e=0.6)
-    lit = {(x, y) for y, row in enumerate(study_rows) for x, ch in enumerate(row) if ch == "#"}
-    contour: set[tuple[int, int]] = set()
-    interior: set[tuple[int, int]] = set()
-    for x, y in lit:
-        if x == R and y == R:
-            continue
-        neighbors = ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1))
-        if any(n not in lit for n in neighbors):
-            contour.add((x, y))
-        else:
-            interior.add((x, y))
-
-    study_ox = 733 - ((2 * R + 1) * 4) // 2  # 733 - 46 = 687
-    study_oy = 128 - ((2 * R + 1) * 4) // 2  # 128 - 46 = 82
-    contour_rects = merge_rects(contour, 2 * R + 1, 2 * R + 1)
-    contour_svg = rect_elements(contour_rects, study_ox, study_oy, 4)
-    origin_svg = f'<rect x="{study_ox + R * 4}" y="{study_oy + R * 4}" width="4" height="4"/>'
-    interior_svg = "".join(
-        f'<rect x="{study_ox + x * 4 + 1}" y="{study_oy + y * 4 + 1}" width="2" height="2"/>'
-        for x, y in sorted(interior)
+def cute_clapperboard(t: dict[str, str], tx: float, ty: float, scale: float = 1.0) -> str:
+    return (
+        f'<g transform="translate({tx},{ty}) scale({scale})">'
+        f'<rect x="2" y="13" width="40" height="28" rx="6" fill="{t["pink_shadow"]}"/>'
+        f'<rect x="0" y="11" width="40" height="28" rx="6" fill="{t["pink_fill"]}" stroke="{t["outline"]}" stroke-width="1.5"/>'
+        f'<path d="M0 11 L40 11 L37 3 L3 3 Z" fill="{t["lav_tab"]}" stroke="{t["outline"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+        f'<line x1="10" y1="3" x2="14" y2="11" stroke="{t["outline"]}" stroke-width="1.4"/>'
+        f'<line x1="23" y1="3" x2="27" y2="11" stroke="{t["outline"]}" stroke-width="1.4"/>'
+        f'<path d="M16 19 L16 31 L27 25 Z" fill="{t["butter_fill"]}" stroke="{t["outline"]}" stroke-width="1.3" stroke-linejoin="round"/>'
+        f'</g>'
     )
 
-    sm_grid = Grid().blit(STAR_SM, 0, 0).normalized()
-    sm_rects = merge_rects(sm_grid.on, sm_grid.w, sm_grid.h)
-    satellite_svg = rect_elements(sm_rects, 780, 74, 3)
+
+def cute_cassette(t: dict[str, str], tx: float, ty: float, scale: float = 1.0) -> str:
+    return (
+        f'<g transform="translate({tx},{ty}) scale({scale})">'
+        f'<rect x="2" y="8" width="42" height="28" rx="6" fill="{t["lav_shadow"]}"/>'
+        f'<rect x="0" y="6" width="42" height="28" rx="6" fill="{t["lav_fill"]}" stroke="{t["outline"]}" stroke-width="1.5"/>'
+        f'<rect x="6" y="11" width="30" height="12" rx="4" fill="{t["butter_soft"]}" stroke="{t["outline"]}" stroke-width="1.2"/>'
+        f'<circle cx="14" cy="17" r="3" fill="{t["pink_dot"]}" stroke="{t["outline"]}" stroke-width="1.1"/>'
+        f'<circle cx="28" cy="17" r="3" fill="{t["pink_dot"]}" stroke="{t["outline"]}" stroke-width="1.1"/>'
+        f'<line x1="17" y1="17" x2="25" y2="17" stroke="{t["outline"]}" stroke-width="1"/>'
+        f'<path d="M9 34 L13 27 L29 27 L33 34" fill="{t["pink_soft"]}" stroke="{t["outline"]}" stroke-width="1.2" stroke-linejoin="round"/>'
+        f'</g>'
+    )
+
+
+def cute_polaroid(t: dict[str, str], tx: float, ty: float, scale: float = 1.0) -> str:
+    return (
+        f'<g transform="translate({tx},{ty}) scale({scale})">'
+        f'<rect x="2" y="10" width="40" height="29" rx="7" fill="{t["mint_shadow"]}"/>'
+        f'<rect x="0" y="8" width="40" height="29" rx="7" fill="{t["mint_fill"]}" stroke="{t["outline"]}" stroke-width="1.5"/>'
+        f'<path d="M10 8 L13 3 L27 3 L30 8 Z" fill="{t["lav_tab"]}" stroke="{t["outline"]}" stroke-width="1.4" stroke-linejoin="round"/>'
+        f'<rect x="5" y="13" width="8" height="5" rx="2" fill="{t["pink_tab"]}" stroke="{t["outline"]}" stroke-width="1.1"/>'
+        f'<circle cx="23" cy="22" r="8" fill="{t["butter_soft"]}" stroke="{t["outline"]}" stroke-width="1.4"/>'
+        f'<circle cx="23" cy="22" r="4.2" fill="{t["lav_tab"]}" stroke="{t["outline"]}" stroke-width="1.2"/>'
+        f'<circle cx="21.5" cy="20.5" r="1.3" fill="{t["card"]}"/>'
+        f'<rect x="9" y="31" width="22" height="3" rx="1.5" fill="{t["outline"]}" opacity="0.45"/>'
+        f'</g>'
+    )
+
+
+def cute_matcha_cup(t: dict[str, str], tx: float, ty: float) -> str:
+    return (
+        f'<g transform="translate({tx},{ty})">'
+        # Striped straw
+        f'<path d="M27 0 L22 24 L26 24 L31 0 Z" fill="{t["pink_fill"]}" stroke="{t["outline"]}" stroke-width="1.3" stroke-linejoin="round"/>'
+        f'<line x1="26" y1="5" x2="30" y2="7" stroke="{t["pink_dot"]}" stroke-width="1.3"/>'
+        f'<line x1="25" y1="11" x2="29" y2="13" stroke="{t["pink_dot"]}" stroke-width="1.3"/>'
+        # Cup body clip layers
+        f'<path d="M6 18 L36 18 L33 52 C32.7 55 30.2 57 27.2 57 L14.8 57 C11.8 57 9.3 55 9 52 Z" '
+        f'fill="{t["cream"]}" stroke="{t["outline"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+        # Matcha layer
+        f'<path d="M7.5 22 L34.5 22 L33.5 36 L8.5 36 Z" fill="{t["matcha_top"]}"/>'
+        # Strawberry layer
+        f'<path d="M9 44 L33 44 L32.2 52 C32 54.4 30 56 27.2 56 L14.8 56 C12 56 10 54.4 9.8 52 Z" fill="{t["berry_bot"]}"/>'
+        # Ice cubes
+        f'<rect x="12" y="24" width="6" height="6" rx="1.5" fill="{t["card"]}" opacity="0.7" stroke="{t["outline"]}" stroke-width="0.9"/>'
+        f'<rect x="22" y="26" width="6" height="6" rx="1.5" fill="{t["card"]}" opacity="0.7" stroke="{t["outline"]}" stroke-width="0.9"/>'
+        # Tiny strawberry slices
+        f'<circle cx="15" cy="49" r="2.6" fill="{t["berry_dot"]}"/>'
+        f'<circle cx="25" cy="48" r="2.4" fill="{t["berry_dot"]}"/>'
+        # Re-stroke cup rim & body crisp
+        f'<path d="M6 18 L36 18 L33 52 C32.7 55 30.2 57 27.2 57 L14.8 57 C11.8 57 9.3 55 9 52 Z" '
+        f'fill="none" stroke="{t["outline"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+        f'<ellipse cx="21" cy="18" rx="15" ry="3.2" fill="{t["card"]}" stroke="{t["outline"]}" stroke-width="1.4"/>'
+        f'</g>'
+    )
+
+
+def cute_potted_sprout(t: dict[str, str], tx: float, ty: float) -> str:
+    return (
+        f'<g transform="translate({tx},{ty})">'
+        # Leaves
+        f'<path d="M18 22 C18 12 8 10 6 14 C8 19 14 22 18 22 Z" fill="{t["leaf_fill"]}" stroke="{t["outline"]}" stroke-width="1.4" stroke-linejoin="round"/>'
+        f'<path d="M18 20 C18 9 28 7 30 12 C28 17 22 20 18 20 Z" fill="{t["leaf_fill"]}" stroke="{t["outline"]}" stroke-width="1.4" stroke-linejoin="round"/>'
+        f'<path d="M18 24 L18 11" stroke="{t["outline"]}" stroke-width="1.4" stroke-linecap="round"/>'
+        # Pot
+        f'<path d="M7 26 L29 26 L26 44 C25.8 45.8 24.3 47 22.5 47 L13.5 47 C11.7 47 10.2 45.8 10 44 Z" '
+        f'fill="{t["pot_fill"]}" stroke="{t["outline"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+        f'<rect x="5" y="23" width="26" height="5" rx="2.5" fill="{t["butter_fill"]}" stroke="{t["outline"]}" stroke-width="1.4"/>'
+        # Cute sleepy face on pot
+        f'<circle cx="14.5" cy="36" r="1.2" fill="{t["outline"]}"/>'
+        f'<circle cx="21.5" cy="36" r="1.2" fill="{t["outline"]}"/>'
+        f'<path d="M16.8 38.2 Q18 39.6 19.2 38.2" fill="none" stroke="{t["outline"]}" stroke-width="1.1" stroke-linecap="round"/>'
+        f'<circle cx="12" cy="37.5" r="1.5" fill="{t["pink_dot"]}" opacity="0.7"/>'
+        f'<circle cx="24" cy="37.5" r="1.5" fill="{t["pink_dot"]}" opacity="0.7"/>'
+        f'</g>'
+    )
+
+
+def build_hero(theme_name: str, t: dict[str, str]) -> str:
+    lw, lh, lg_rects, md_rects, sm_rects, wm_rects = build_lockup_layers()
+    assert (lw, lh) == (68, 20), f"Unexpected lockup dims {(lw, lh)}"
+    scale = 5
 
     css = (
         COMMON_CSS
         + "@media (prefers-reduced-motion:no-preference){"
-        + ".glint{animation:glint 4.8s steps(1,end) infinite;}"
+        + ".glint{animation:glint 4.4s steps(1,end) infinite;}"
         + "}"
-        + "@keyframes glint{0%,84%,100%{opacity:1;}88%,94%{opacity:0.25;}}"
+        + "@keyframes glint{0%,82%,100%{opacity:1;}86%,94%{opacity:0.3;}}"
     )
 
+    # Bottom-left pastel studio pills
+    pills = [
+        ("AI Cinema", t["pink_soft"], t["pink_stroke"], t["pink_dot"], t["pink_ink"]),
+        ("Songcraft", t["lav_soft"], t["lav_stroke"], t["lav_dot"], t["lav_ink"]),
+        ("3D & Worlds", t["mint_soft"], t["mint_stroke"], t["mint_dot"], t["mint_ink"]),
+        ("DaVinci Resolve", t["butter_soft"], t["butter_stroke"], t["butter_dot"], t["butter_ink"]),
+    ]
+    px = 46
+    pills_svg: list[str] = []
+    for label, pbg, pstroke, pdot, pink in pills:
+        pw = round(len(label) * 6.4 + 38)
+        pills_svg.append(
+            f'<rect x="{px}" y="244" width="{pw}" height="28" rx="14" fill="{pbg}" stroke="{pstroke}" stroke-width="1.2"/>'
+            f'<circle cx="{px + 14}" cy="258" r="4" fill="{pdot}"/>'
+            f'<text x="{px + 25}" y="262" class="sans" font-size="11.5" font-weight="600" fill="{pink}">{escape(label)}</text>'
+        )
+        px += pw + 10
+
+    # Tiny pixel glints inside the cozy desk vignette
+    sm_grid = Grid().blit(STAR_SM, 0, 0).normalized()
+    sm_px = merge_rects(sm_grid.on, sm_grid.w, sm_grid.h)
+    md_grid = Grid().blit(STAR_MD, 0, 0).normalized()
+    md_px = merge_rects(md_grid.on, md_grid.w, md_grid.h)
+
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 312" width="880" height="312" '
-        f'role="img" aria-label="Glitter Pixely studio header ({theme_name})">'
-        f'<title>Glitter Pixely — AI Cinema, Motion &amp; Generative Sound</title>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 318" width="880" height="318" '
+        f'role="img" aria-label="Glitter Pixely cozy pastel studio hero ({theme_name})">'
+        f'<title>Glitter Pixely — Cozy Creative AI Studio</title>'
+        f'<defs>'
+        f'<pattern id="heroDots" width="16" height="16" patternUnits="userSpaceOnUse">'
+        f'<circle cx="4" cy="4" r="1" fill="{t["dot_pink"]}"/>'
+        f'</pattern>'
+        f'<pattern id="deskDots" width="14" height="14" patternUnits="userSpaceOnUse">'
+        f'<circle cx="4" cy="4" r="0.9" fill="{t["dot_lav"]}"/>'
+        f'</pattern>'
+        f'</defs>'
         f'<style>{css}</style>'
-        f'<rect x="0.5" y="0.5" width="879" height="311" rx="2" fill="{t["bg"]}" stroke="{t["rule"]}"/>'
-        # Top meta bar
-        f'<line x1="0.5" y1="38.5" x2="879.5" y2="38.5" stroke="{t["rule"]}"/>'
-        f'<line x1="293.5" y1="0.5" x2="293.5" y2="38.5" stroke="{t["rule"]}"/>'
-        f'<text x="28" y="24" class="mono" font-size="10.5" letter-spacing="1.5" fill="{t["muted"]}">GLITTER PIXELY // STUDIO</text>'
-        f'<text x="316" y="24" class="mono" font-size="10.5" letter-spacing="1.4" fill="{t["muted"]}">AI CINEMA · MOTION · GENERATIVE SOUND</text>'
-        f'<text x="852" y="24" text-anchor="end" class="mono" font-size="10.5" letter-spacing="1.4" fill="{t["ink"]}">@GLITTERPIXELY</text>'
-        # Main body vertical column divider
-        f'<line x1="586.5" y1="38.5" x2="586.5" y2="246.5" stroke="{t["rule"]}"/>'
-        # Left field registration ticks
-        f'<path d="M 22.5 60.5 V 54.5 H 28.5" fill="none" stroke="{t["rule"]}"/>'
-        f'<path d="M 564.5 54.5 H 570.5 V 60.5" fill="none" stroke="{t["rule"]}"/>'
-        # Pixel-sparkle lockup
-        f'<g fill="{t["ink"]}" shape-rendering="crispEdges">{rect_elements(base_rects, 36, 70, scale)}</g>'
-        f'<g class="glint" fill="{t["ink"]}" shape-rendering="crispEdges">{rect_elements(glint_rects, 36, 70, scale)}</g>'
-        # Editorial serif bio
-        f'<text x="36" y="200" class="serif" font-size="16" fill="{t["ink"]}">Directing continuous-action AI cinema, tactile motion systems,</text>'
-        f'<text x="36" y="223" class="serif" font-size="16" fill="{t["ink"]}">and structured generative sound.</text>'
-        # Right specimen frame
-        f'<rect x="623.5" y="56.5" width="219" height="143" fill="{t["bg_alt"]}" stroke="{t["rule"]}"/>'
-        f'<line x1="733" y1="57" x2="733" y2="199" stroke="{t["rule_soft"]}"/>'
-        f'<line x1="624" y1="128" x2="842" y2="128" stroke="{t["rule_soft"]}"/>'
-        f'<g fill="{t["muted"]}" shape-rendering="crispEdges">{interior_svg}</g>'
-        f'<g fill="{t["ink"]}" shape-rendering="crispEdges">{contour_svg}{origin_svg}{satellite_svg}</g>'
-        f'<text x="623" y="220" class="mono" font-size="9" letter-spacing="0.4" fill="{t["muted"]}">FIG. 01 · ASTROID (e = 0.60)</text>'
-        f'<text x="843" y="220" text-anchor="end" class="mono" font-size="9" letter-spacing="0.4" fill="{t["muted"]}">1:1</text>'
-        # Bottom ledger strip
-        f'<line x1="0.5" y1="246.5" x2="879.5" y2="246.5" stroke="{t["rule"]}"/>'
-        f'<line x1="293.5" y1="246.5" x2="293.5" y2="311.5" stroke="{t["rule"]}"/>'
-        f'<line x1="586.5" y1="246.5" x2="586.5" y2="311.5" stroke="{t["rule"]}"/>'
-        f'<text x="28" y="269" class="mono" font-size="9.5" letter-spacing="1.2" fill="{t["muted"]}">01 / PICTURE</text>'
-        f'<text x="28" y="291" class="sans" font-size="12.5" fill="{t["body"]}">Seedance 2.5 · MiniMax H3 · Kling</text>'
-        f'<text x="316" y="269" class="mono" font-size="9.5" letter-spacing="1.2" fill="{t["muted"]}">02 / SOUND</text>'
-        f'<text x="316" y="291" class="sans" font-size="12.5" fill="{t["body"]}">Suno · MiniMax Music · ElevenLabs</text>'
-        f'<text x="608" y="269" class="mono" font-size="9.5" letter-spacing="1.2" fill="{t["muted"]}">03 / IMAGE &amp; FINISH</text>'
-        f'<text x="608" y="291" class="sans" font-size="12.5" fill="{t["body"]}">Midjourney · Blender · Resolve Studio</text>'
+        # Folder tab top-left
+        f'<path d="M30 8 L234 8 C240 8 245 12 248 18 L255 32 L30 32 Z" '
+        f'fill="{t["pink_tab"]}" stroke="{t["outline"]}" stroke-width="1.5" stroke-linejoin="round"/>'
+        f'<text x="46" y="24" class="sans" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="{t["pink_ink"]}">✦  GLITTER PIXELY STUDIO</text>'
+        # Cute handle pill top-right
+        f'<rect x="676" y="6" width="144" height="22" rx="11" fill="{t["lav_tab"]}" stroke="{t["outline"]}" stroke-width="1.3"/>'
+        f'<circle cx="690" cy="17" r="3.5" fill="{t["pink_dot"]}"/>'
+        f'<text x="701" y="21" class="mono" font-size="10.5" font-weight="600" fill="{t["lav_ink"]}">@glitterpixely</text>'
+        # Offset flat pastel card shadow & main stationery body
+        f'<rect x="13" y="37" width="858" height="272" rx="20" fill="{t["pink_shadow"]}"/>'
+        f'<rect x="8" y="32" width="858" height="272" rx="20" fill="{t["card"]}" stroke="{t["outline"]}" stroke-width="1.6"/>'
+        f'<rect x="18" y="42" width="838" height="252" rx="14" fill="url(#heroDots)"/>'
+        # Washi tape accents on card corners
+        f'<g transform="translate(848,50) rotate(36)">'
+        f'<rect x="-22" y="-7" width="44" height="13" rx="2" fill="{t["mint_tab"]}" opacity="0.9" stroke="{t["mint_stroke"]}" stroke-width="1"/>'
+        f'</g>'
+        f'<g transform="translate(36,288) rotate(-22)">'
+        f'<rect x="-22" y="-7" width="44" height="13" rx="2" fill="{t["butter_tab"]}" opacity="0.88" stroke="{t["butter_stroke"]}" stroke-width="1"/>'
+        f'</g>'
+        # Color-blocked authentic Glitter Pixely pixel-sparkle lockup (68x20 @ scale=5)
+        f'<g fill="{t["butter_dot"]}" shape-rendering="crispEdges">{rect_elements(lg_rects, 46, 66, scale)}</g>'
+        f'<g fill="{t["pink_dot"]}" shape-rendering="crispEdges">{rect_elements(md_rects, 46, 66, scale)}</g>'
+        f'<g class="glint" fill="{t["lav_dot"]}" shape-rendering="crispEdges">{rect_elements(sm_rects, 46, 66, scale)}</g>'
+        f'<g fill="{t["ink"]}" shape-rendering="crispEdges">{rect_elements(wm_rects, 46, 66, scale)}</g>'
+        # Friendly editorial studio tagline
+        f'<text x="46" y="196" class="sans" font-size="15.5" font-weight="700" fill="{t["ink"]}">Directing cozy AI cinema, expressive motion &amp; original songcraft.</text>'
+        f'<text x="46" y="219" class="sans" font-size="13" fill="{t["body"]}">Miniature worlds, continuous-action scenes, structured sound &amp; quiet craft.</text>'
+        # Bottom-left studio discipline pills
+        f'{"".join(pills_svg)}'
+        # Right cozy illustrated studio desk vignette window
+        f'<rect x="576" y="64" width="254" height="212" rx="16" fill="{t["lav_shadow"]}"/>'
+        f'<rect x="572" y="60" width="254" height="212" rx="16" fill="{t["cream"]}" stroke="{t["outline"]}" stroke-width="1.5"/>'
+        f'<rect x="580" y="68" width="238" height="196" rx="11" fill="url(#deskDots)"/>'
+        # Little pastel window header bar inside vignette
+        f'<line x1="572" y1="86" x2="826" y2="86" stroke="{t["outline"]}" stroke-width="1.2"/>'
+        f'<circle cx="588" cy="73" r="3.5" fill="{t["pink_dot"]}" stroke="{t["outline"]}" stroke-width="1"/>'
+        f'<circle cx="600" cy="73" r="3.5" fill="{t["butter_dot"]}" stroke="{t["outline"]}" stroke-width="1"/>'
+        f'<circle cx="612" cy="73" r="3.5" fill="{t["mint_dot"]}" stroke="{t["outline"]}" stroke-width="1"/>'
+        f'<text x="812" y="76.5" text-anchor="end" class="mono" font-size="9.5" fill="{t["muted"]}">studio desk</text>'
+        # Cozy desk shelf line
+        f'<line x1="590" y1="234" x2="808" y2="234" stroke="{t["outline"]}" stroke-width="1.4" stroke-linecap="round"/>'
+        f'<rect x="594" y="235" width="210" height="7" rx="3.5" fill="{t["peach_fill"]}"/>'
+        # Cute studio items on desk
+        f'{cute_clapperboard(t, 598, 114, 1.15)}'
+        f'{cute_cassette(t, 604, 192, 1.1)}'
+        f'{cute_potted_sprout(t, 682, 187)}'
+        f'{cute_matcha_cup(t, 756, 177)}'
+        # Floating pastel pixel sparkles & music notes above desk items
+        f'<g fill="{t["butter_dot"]}" shape-rendering="crispEdges">{rect_elements(md_px, 694, 110, 2)}</g>'
+        f'<g fill="{t["pink_dot"]}" shape-rendering="crispEdges">{rect_elements(sm_px, 728, 134, 3)}</g>'
+        f'<g class="glint" fill="{t["lav_dot"]}" shape-rendering="crispEdges">{rect_elements(sm_px, 668, 138, 3)}</g>'
+        # Tiny music note above strawberry matcha
+        f'<g transform="translate(768,118)" fill="none" stroke="{t["outline"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">'
+        f'<path d="M6 18 L6 4 L18 1 L18 15"/>'
+        f'<circle cx="3.5" cy="18.5" r="2.8" fill="{t["pink_dot"]}"/>'
+        f'<circle cx="15.5" cy="15.5" r="2.8" fill="{t["lav_dot"]}"/>'
+        f'</g>'
+        # Caption under shelf
+        f'<text x="699" y="257" text-anchor="middle" class="mono" font-size="9.5" letter-spacing="0.6" fill="{t["muted"]}">picture · music · matcha</text>'
         f'</svg>'
     )
 
 
-PRACTICE_GLYPHS = {
-    "01": [
-        "####.......####",
-        "#.............#",
-        "#.............#",
-        "...............",
-        ".......#.......",
-        "......###......",
-        ".......#.......",
-        "...............",
-        "#.............#",
-        "#.............#",
-        "####.......####",
-    ],
-    "02": [
-        ".......#.......",
-        ".......#...#...",
-        "...#...#...#...",
-        "...#...#.#.#...",
-        "...#.#.#.#.#...",
-        ".#.#.#.#.#.#.#.",
-        ".#.#.#.#.#.#.#.",
-        ".#.#.#.#.#.#.#.",
-        ".#.#.#.#.#.#.#.",
-        "...............",
-        "###############",
-    ],
-    "03": [
-        "....###########",
-        "....#.........#",
-        "....#.........#",
-        "#########.....#",
-        "#.......#.....#",
-        "#...#...#.....#",
-        "#..###..#.....#",
-        "#...#...#######",
-        "#.......#......",
-        "#.......#......",
-        "#########......",
-    ],
-}
+def build_divider(theme_name: str, t: dict[str, str]) -> str:
+    star = Grid().blit(STAR_MD, 0, 0).normalized()
+    star_rects = merge_rects(star.on, star.w, star.h)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 30" width="880" height="30" '
+        f'role="img" aria-label="Pastel sparkle divider ({theme_name})">'
+        f'<title>Divider</title>'
+        f'<line x1="48" y1="15" x2="368" y2="15" stroke="{t["pink_stroke"]}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5"/>'
+        f'<line x1="512" y1="15" x2="832" y2="15" stroke="{t["mint_stroke"]}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 5"/>'
+        f'<circle cx="390" cy="15" r="4" fill="{t["pink_tab"]}" stroke="{t["outline"]}" stroke-width="1.1"/>'
+        f'<circle cx="410" cy="15" r="3" fill="{t["lav_tab"]}" stroke="{t["outline"]}" stroke-width="1.1"/>'
+        f'<g fill="{t["butter_dot"]}" shape-rendering="crispEdges">{rect_elements(star_rects, 431, 6, 2)}</g>'
+        f'<circle cx="470" cy="15" r="3" fill="{t["lav_tab"]}" stroke="{t["outline"]}" stroke-width="1.1"/>'
+        f'<circle cx="490" cy="15" r="4" fill="{t["mint_tab"]}" stroke="{t["outline"]}" stroke-width="1.1"/>'
+        f'</svg>'
+    )
 
 
-PRACTICE_COLS = [
+DESK_SPECS = [
     {
-        "x0": 0.0,
-        "idx": "01",
+        "x0": 8,
+        "tab_label": "DESK 01 · CINEMA",
         "title": "AI Cinema & Edit",
-        "lines": [
-            "Single-take choreography, multi-angle",
-            "coverage plates, and rhythm-locked",
-            "finishing in DaVinci Resolve.",
+        "sub1": "Continuous-action blocking,",
+        "sub2": "coverage & Resolve polish.",
+        "theme_key": "pink",
+        "dot_pat": "dotP",
+        "icon": "clapper",
+        "rows": [
+            ("pink", "Seedance 2.5", "30s & Long Video"),
+            ("lav", "MiniMax H3", "Audiovisual scenes"),
+            ("mint", "Kling · Resolve", "Motion & grade"),
         ],
-        "tags": ["CONTINUOUS ACTION", "16:9 · 24FPS"],
     },
     {
-        "x0": 293.5,
-        "idx": "02",
+        "x0": 302,
+        "tab_label": "DESK 02 · SOUND",
         "title": "Sound & Songcraft",
-        "lines": [
-            "Structured arrangement direction,",
-            "instrumental cue banks, and original",
-            "songs scored tightly to picture.",
+        "sub1": "Original songwriting, prosody",
+        "sub2": "& rhythm-locked score cues.",
+        "theme_key": "lav",
+        "dot_pat": "dotL",
+        "icon": "cassette",
+        "rows": [
+            ("lav", "Suno", "Original songs & cues"),
+            ("butter", "MiniMax Music", "Bilingual captions"),
+            ("pink", "ElevenLabs", "Voice & tactile SFX"),
         ],
-        "tags": ["SCORE & CUES", "ARRANGEMENT"],
     },
     {
-        "x0": 586.5,
-        "idx": "03",
-        "title": "Visual Worlds & Systems",
-        "lines": [
-            "Curated style-reference palettes, 3D",
-            "camera staging, and deterministic",
-            "creative production workflows.",
+        "x0": 596,
+        "tab_label": "DESK 03 · WORLDS",
+        "title": "Worlds & Visuals",
+        "sub1": "Whimsical style palettes, 3D",
+        "sub2": "staging & prompt tooling.",
+        "theme_key": "mint",
+        "dot_pat": "dotM",
+        "icon": "polaroid",
+        "rows": [
+            ("mint", "Midjourney", "Curated sref worlds"),
+            ("butter", "Blender", "3D staging & cel look"),
+            ("peach", "Workflows", "Prompt kits & checks"),
         ],
-        "tags": ["STYLE SYSTEMS", "3D STAGING"],
     },
 ]
 
 
 def build_practice(theme_name: str, t: dict[str, str]) -> str:
-    cols_svg: list[str] = []
-    for col in PRACTICE_COLS:
-        x0 = col["x0"]
-        px = x0 + 28
-        idx = col["idx"]
-        g = Grid().blit(PRACTICE_GLYPHS[idx], 0, 0)
-        g.w, g.h = 15, 11
-        g_rects = merge_rects(g.on, g.w, g.h)
-        glyph_svg = rect_elements(g_rects, x0 + 236, 56, 2)
+    cards_svg: list[str] = []
+    card_w = 272
+    card_h = 212
 
-        lines_svg = "".join(
-            f'<text x="{px}" y="{137 + i * 19}" class="sans" font-size="12.5" fill="{t["body"]}">{escape(line)}</text>'
-            for i, line in enumerate(col["lines"])
-        )
+    for desk in DESK_SPECS:
+        x0 = desk["x0"]
+        tk = desk["theme_key"]
+        tab_fill = t[f"{tk}_tab"]
+        shadow_fill = t[f"{tk}_shadow"]
+        tab_ink = t[f"{tk}_ink"]
 
-        tx = px
-        tags_svg: list[str] = []
-        for tag in col["tags"]:
-            tw = round(len(tag) * 6.4 + 20)
-            tags_svg.append(
-                f'<rect x="{tx}" y="202" width="{tw}" height="22" rx="2" fill="{t["bg_alt"]}" stroke="{t["rule"]}"/>'
-                f'<text x="{tx + tw / 2}" y="216" text-anchor="middle" class="mono" font-size="9" '
-                f'letter-spacing="0.8" fill="{t["ink"]}">{escape(tag)}</text>'
+        if desk["icon"] == "clapper":
+            icon_svg = cute_clapperboard(t, x0 + 18, 46, 0.95)
+        elif desk["icon"] == "cassette":
+            icon_svg = cute_cassette(t, x0 + 18, 48, 0.92)
+        else:
+            icon_svg = cute_polaroid(t, x0 + 18, 46, 0.95)
+
+        rows_svg: list[str] = []
+        for idx, (rk, name, desc) in enumerate(desk["rows"]):
+            ry = 114 + idx * 38
+            if rk == "peach":
+                r_fill = t["peach_fill"]
+                r_stroke = t["peach_stroke"]
+                r_dot = t["peach_dot"]
+                r_ink = t["ink"]
+            else:
+                r_fill = t[f"{rk}_soft"]
+                r_stroke = t[f"{rk}_stroke"]
+                r_dot = t[f"{rk}_dot"]
+                r_ink = t[f"{rk}_ink"]
+
+            rows_svg.append(
+                f'<rect x="{x0 + 16}" y="{ry}" width="{card_w - 32}" height="30" rx="9" '
+                f'fill="{r_fill}" stroke="{r_stroke}" stroke-width="1"/>'
+                f'<circle cx="{x0 + 29}" cy="{ry + 15}" r="4" fill="{r_dot}"/>'
+                f'<text x="{x0 + 40}" y="{ry + 19}" class="mono" font-size="11" font-weight="600" fill="{r_ink}">{escape(name)}</text>'
+                f'<text x="{x0 + card_w - 24}" y="{ry + 19}" text-anchor="end" class="sans" font-size="10.5" fill="{t["body"]}">{escape(desc)}</text>'
             )
-            tx += tw + 8
 
-        cols_svg.append(
-            f'<text x="{px}" y="74" class="mono" font-size="11" letter-spacing="1.2" fill="{t["muted"]}">{idx}</text>'
-            f'<g fill="{t["ink"]}" shape-rendering="crispEdges">{glyph_svg}</g>'
-            f'<text x="{px}" y="110" class="serif" font-size="17" font-weight="600" fill="{t["ink"]}">{escape(col["title"])}</text>'
-            f'{lines_svg}'
-            f'{"".join(tags_svg)}'
+        cards_svg.append(
+            # Folder tab
+            f'<path d="M{x0 + 18} 8 L{x0 + 156} 8 C{x0 + 162} 8 {x0 + 166} 12 {x0 + 169} 18 L{x0 + 175} 30 L{x0 + 18} 30 Z" '
+            f'fill="{tab_fill}" stroke="{t["outline"]}" stroke-width="1.4" stroke-linejoin="round"/>'
+            f'<text x="{x0 + 30}" y="23" class="sans" font-size="10" font-weight="700" letter-spacing="0.7" fill="{tab_ink}">{desk["tab_label"]}</text>'
+            # Flat pastel offset shadow + card body
+            f'<rect x="{x0 + 4}" y="34" width="{card_w}" height="{card_h}" rx="16" fill="{shadow_fill}"/>'
+            f'<rect x="{x0}" y="30" width="{card_w}" height="{card_h}" rx="16" fill="{t["card"]}" stroke="{t["outline"]}" stroke-width="1.5"/>'
+            f'<rect x="{x0 + 8}" y="38" width="{card_w - 16}" height="{card_h - 16}" rx="11" fill="url(#{desk["dot_pat"]})"/>'
+            # Icon + heading + subtitle
+            f'{icon_svg}'
+            f'<text x="{x0 + 68}" y="62" class="sans" font-size="14.5" font-weight="700" fill="{t["ink"]}">{escape(desk["title"])}</text>'
+            f'<text x="{x0 + 68}" y="79" class="sans" font-size="11.2" fill="{t["body"]}">{escape(desk["sub1"])}</text>'
+            f'<text x="{x0 + 68}" y="94" class="sans" font-size="11.2" fill="{t["body"]}">{escape(desk["sub2"])}</text>'
+            f'{"".join(rows_svg)}'
         )
 
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 248" width="880" height="248" '
-        f'role="img" aria-label="Selected practice disciplines ({theme_name})">'
-        f'<title>Selected Practice — Glitter Pixely</title>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 254" width="880" height="254" '
+        f'role="img" aria-label="Three studio desks: AI Cinema, Sound and Songcraft, Worlds and Visuals ({theme_name})">'
+        f'<title>Studio Desks — Glitter Pixely</title>'
+        f'<defs>'
+        f'<pattern id="dotP" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.9" fill="{t["dot_pink"]}"/></pattern>'
+        f'<pattern id="dotL" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.9" fill="{t["dot_lav"]}"/></pattern>'
+        f'<pattern id="dotM" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.9" fill="{t["dot_mint"]}"/></pattern>'
+        f'</defs>'
         f'<style>{COMMON_CSS}</style>'
-        f'<rect x="0.5" y="0.5" width="879" height="247" rx="2" fill="{t["bg"]}" stroke="{t["rule"]}"/>'
-        f'<line x1="0.5" y1="36.5" x2="879.5" y2="36.5" stroke="{t["rule"]}"/>'
-        f'<line x1="293.5" y1="36.5" x2="293.5" y2="247.5" stroke="{t["rule"]}"/>'
-        f'<line x1="586.5" y1="36.5" x2="586.5" y2="247.5" stroke="{t["rule"]}"/>'
-        f'<text x="28" y="23" class="mono" font-size="10.5" letter-spacing="1.5" fill="{t["muted"]}">SELECTED PRACTICE</text>'
-        f'<text x="852" y="23" text-anchor="end" class="mono" font-size="10.5" letter-spacing="1.4" fill="{t["muted"]}">DISCIPLINES 01 — 03</text>'
-        f'{"".join(cols_svg)}'
+        f'{"".join(cards_svg)}'
         f'</svg>'
     )
 
 
 def build_notes(theme_name: str, t: dict[str, str]) -> str:
+    sm = Grid().blit(STAR_SM, 0, 0).normalized()
+    sm_rects = merge_rects(sm.on, sm.w, sm.h)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 126" width="880" height="126" '
-        f'role="img" aria-label="Studio ethos and colophon ({theme_name})">'
-        f'<title>Studio Ethos &amp; Colophon — Glitter Pixely</title>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 132" width="880" height="132" '
+        f'role="img" aria-label="Studio notes and colophon ({theme_name})">'
+        f'<title>Studio Notes — Glitter Pixely</title>'
+        f'<defs>'
+        f'<pattern id="noteDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="0.9" fill="{t["dot_butter"]}"/></pattern>'
+        f'</defs>'
         f'<style>{COMMON_CSS}</style>'
-        f'<rect x="0.5" y="0.5" width="879" height="125" rx="2" fill="{t["bg"]}" stroke="{t["rule"]}"/>'
-        f'<line x1="586.5" y1="0.5" x2="586.5" y2="125.5" stroke="{t["rule"]}"/>'
-        f'<line x1="586.5" y1="42.5" x2="879.5" y2="42.5" stroke="{t["rule"]}"/>'
-        f'<line x1="586.5" y1="84.5" x2="879.5" y2="84.5" stroke="{t["rule"]}"/>'
-        # Left ethos
-        f'<text x="28" y="30" class="mono" font-size="10" letter-spacing="1.5" fill="{t["muted"]}">STUDIO ETHOS</text>'
-        f'<text x="28" y="63" class="serif" font-style="italic" font-size="16" fill="{t["ink"]}">“Connected momentum over fast montage. Flat editorial form</text>'
-        f'<text x="28" y="87" class="serif" font-style="italic" font-size="16" fill="{t["ink"]}">over synthetic gloss — every cut, cue, and frame locked by hand.”</text>'
-        # Right colophon ledger
-        f'<text x="608" y="27" class="mono" font-size="10" letter-spacing="1.2" fill="{t["muted"]}">STUDIO</text>'
-        f'<text x="852" y="27" text-anchor="end" class="sans" font-size="12" fill="{t["ink"]}">Glitter Pixely</text>'
-        f'<text x="608" y="68" class="mono" font-size="10" letter-spacing="1.2" fill="{t["muted"]}">CHANNEL</text>'
-        f'<text x="852" y="68" text-anchor="end" class="mono" font-size="11.5" fill="{t["ink"]}">x.com/GlitterPixely</text>'
-        f'<text x="608" y="109" class="mono" font-size="10" letter-spacing="1.2" fill="{t["muted"]}">FORMAT</text>'
-        f'<text x="852" y="109" text-anchor="end" class="sans" font-size="12" fill="{t["body"]}">Picture · Motion · Sound</text>'
+        # Flat butter offset shadow + stationery memo card
+        f'<rect x="12" y="10" width="858" height="114" rx="16" fill="{t["butter_shadow"]}"/>'
+        f'<rect x="8" y="6" width="858" height="114" rx="16" fill="{t["card"]}" stroke="{t["outline"]}" stroke-width="1.5"/>'
+        f'<rect x="16" y="14" width="842" height="98" rx="11" fill="url(#noteDots)" stroke="{t["butter_stroke"]}" stroke-width="1" stroke-dasharray="4 3"/>'
+        # Dashed vertical divider
+        f'<line x1="590" y1="22" x2="590" y2="104" stroke="{t["dash"]}" stroke-width="1.3" stroke-dasharray="4 4"/>'
+        # Left ethos note
+        f'<rect x="34" y="24" width="114" height="22" rx="11" fill="{t["butter_fill"]}" stroke="{t["butter_stroke"]}" stroke-width="1"/>'
+        f'<g fill="{t["butter_dot"]}" shape-rendering="crispEdges">{rect_elements(sm_rects, 44, 32, 2)}</g>'
+        f'<text x="58" y="39" class="sans" font-size="10" font-weight="700" letter-spacing="0.8" fill="{t["butter_ink"]}">STUDIO NOTES</text>'
+        f'<text x="34" y="72" class="serif" font-style="italic" font-size="15.5" fill="{t["ink"]}">“Connected momentum over fast montage. Flat editorial craft</text>'
+        f'<text x="34" y="95" class="serif" font-style="italic" font-size="15.5" fill="{t["ink"]}">over synthetic gloss — every cut, cue, and frame placed with care.”</text>'
+        # Right cozy ledger pills
+        f'<circle cx="614" cy="36" r="4" fill="{t["pink_dot"]}"/>'
+        f'<text x="626" y="40" class="mono" font-size="10" letter-spacing="0.9" fill="{t["muted"]}">STUDIO</text>'
+        f'<text x="842" y="40" text-anchor="end" class="sans" font-size="12" font-weight="600" fill="{t["ink"]}">Glitter Pixely</text>'
+        f'<circle cx="614" cy="64" r="4" fill="{t["lav_dot"]}"/>'
+        f'<text x="626" y="68" class="mono" font-size="10" letter-spacing="0.9" fill="{t["muted"]}">CHANNEL</text>'
+        f'<text x="842" y="68" text-anchor="end" class="mono" font-size="11.5" font-weight="600" fill="{t["lav_ink"]}">x.com/GlitterPixely</text>'
+        f'<circle cx="614" cy="92" r="4" fill="{t["mint_dot"]}"/>'
+        f'<text x="626" y="96" class="mono" font-size="10" letter-spacing="0.9" fill="{t["muted"]}">FOCUS</text>'
+        f'<text x="842" y="96" text-anchor="end" class="sans" font-size="12" fill="{t["body"]}">Film · Motion · Sound</text>'
         f'</svg>'
     )
 
 
 def build_cta_x(theme_name: str, t: dict[str, str]) -> str:
-    star = Grid().blit(STAR_MD, 0, 0).normalized()
-    star_rects = merge_rects(star.on, star.w, star.h)
-    star_svg = rect_elements(star_rects, 13, 11, 2)
-
+    sm = Grid().blit(STAR_SM, 0, 0).normalized()
+    sm_rects = merge_rects(sm.on, sm.w, sm.h)
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 40" width="248" height="40" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 42" width="232" height="42" '
         f'role="img" aria-label="Follow @GlitterPixely on X ({theme_name})">'
         f'<title>Follow @GlitterPixely on X</title>'
         f'<style>{COMMON_CSS}</style>'
-        f'<rect x="0.5" y="0.5" width="247" height="39" rx="2" fill="{t["btn_bg"]}" stroke="{t["btn_rule"]}"/>'
-        f'<line x1="44.5" y1="0.5" x2="44.5" y2="39.5" stroke="{t["btn_rule"]}"/>'
-        f'<g fill="{t["btn_fg"]}" shape-rendering="crispEdges">{star_svg}</g>'
-        f'<text x="146" y="24" text-anchor="middle" class="mono" font-size="11" font-weight="600" '
-        f'letter-spacing="1.3" fill="{t["btn_fg"]}">X · @GLITTERPIXELY <tspan class="sans" font-size="11">↗</tspan></text>'
+        f'<rect x="4" y="5" width="224" height="34" rx="17" fill="{t["cta_shadow"]}"/>'
+        f'<rect x="2" y="2" width="224" height="34" rx="17" fill="{t["cta_bg"]}" stroke="{t["cta_stroke"]}" stroke-width="1.4"/>'
+        f'<circle cx="22" cy="19" r="9" fill="{t["cta_circle"]}" stroke="{t["cta_stroke"]}" stroke-width="1.2"/>'
+        f'<path d="M18.6 15.6 L25.4 22.4 M25.4 15.6 L18.6 22.4" stroke="{t["cta_ink"]}" stroke-width="1.5" stroke-linecap="round"/>'
+        f'<text x="119" y="23" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" letter-spacing="0.3" fill="{t["cta_ink"]}">X · @GlitterPixely ↗</text>'
+        f'<g fill="{t["butter_dot"]}" shape-rendering="crispEdges">{rect_elements(sm_rects, 206, 16, 2)}</g>'
+        f'</svg>'
+    )
+
+
+def build_footer(theme_name: str, t: dict[str, str]) -> str:
+    star = Grid().blit(STAR_MD, 0, 0).normalized()
+    star_rects = merge_rects(star.on, star.w, star.h)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 44" width="344" height="44" '
+        f'role="img" aria-label="Crafted with care · glitter pixely studio ({theme_name})">'
+        f'<title>Crafted with care · glitter pixely studio</title>'
+        f'<style>{COMMON_CSS}</style>'
+        f'<rect x="2" y="4" width="340" height="36" rx="18" fill="{t["card"]}" stroke="{t["dash"]}" stroke-width="1.3" stroke-dasharray="4 3"/>'
+        # Cute little smiling pastel blush charm on left
+        f'<circle cx="26" cy="22" r="8" fill="{t["pink_tab"]}" stroke="{t["outline"]}" stroke-width="1.2"/>'
+        f'<circle cx="23.5" cy="21" r="1.1" fill="{t["outline"]}"/>'
+        f'<circle cx="28.5" cy="21" r="1.1" fill="{t["outline"]}"/>'
+        f'<path d="M24.8 23.6 Q26 24.8 27.2 23.6" fill="none" stroke="{t["outline"]}" stroke-width="1" stroke-linecap="round"/>'
+        f'<text x="172" y="26" text-anchor="middle" class="sans" font-size="11.5" font-weight="600" letter-spacing="0.3" fill="{t["body"]}">crafted with care · glitter pixely studio</text>'
+        f'<g fill="{t["butter_dot"]}" shape-rendering="crispEdges">{rect_elements(star_rects, 309, 13, 2)}</g>'
         f'</svg>'
     )
 
@@ -493,9 +761,11 @@ def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     builders = {
         "hero": build_hero,
+        "divider": build_divider,
         "practice": build_practice,
         "notes": build_notes,
         "cta-x": build_cta_x,
+        "footer": build_footer,
     }
     generated: list[Path] = []
     for name, fn in builders.items():
