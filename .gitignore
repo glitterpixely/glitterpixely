@@ -1,0 +1,10 @@
+# Security hygiene (added 2026-11-24)
+.DS_Store
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.p12
+*credentials*
+secrets.json
