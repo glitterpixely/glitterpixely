@@ -867,6 +867,22 @@ def build_skill_badge(num: str, pal_prefix: str):
     return _builder
 
 
+def build_coming_soon(theme_name: str, t: dict[str, str]) -> str:
+    sm = Grid().blit(STAR_SM, 0, 0).normalized()
+    sm_rects = merge_rects(sm.on, sm.w, sm.h)
+    stroke = t["butter_stroke"] if theme_name == "dark" else t["butter_stroke"]
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 20" width="104" height="20" '
+        f'role="img" aria-label="Coming soon ({theme_name})">'
+        f'<title>Coming soon</title>'
+        f'<style>{COMMON_CSS}</style>'
+        f'<rect x="1" y="1" width="102" height="18" rx="9" fill="{t["butter_fill"]}" stroke="{stroke}" stroke-width="1"/>'
+        f'<g fill="{t["butter_dot"]}" shape-rendering="crispEdges">{rect_elements(sm_rects, 9, 7, 2)}</g>'
+        f'<text x="58" y="13.5" text-anchor="middle" class="sans" font-size="9.2" font-weight="700" letter-spacing="0.6" fill="{t["butter_ink"]}">COMING SOON</text>'
+        f'</svg>'
+    )
+
+
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     builders = {
@@ -879,7 +895,7 @@ def main() -> None:
         "nav-skills": build_nav_button("MY SKILLS", "pink", "spark"),
         "nav-x": build_nav_button("X · @GLITTERPIXELY", "lav", "x"),
         "nav-ig": build_nav_button("INSTAGRAM", "mint", "ig"),
-        "nav-tt": build_nav_button("TIKTOK", "butter", "tt"),
+        "badge-soon": build_coming_soon,
         "icon-hi": build_section_icon("hi"),
         "icon-skills": build_section_icon("skills"),
         "icon-desks": build_section_icon("desks"),

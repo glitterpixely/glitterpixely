@@ -10,7 +10,6 @@
   <a href="#open-sourcing-my-skills"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-skills-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-skills-light.svg"><img src="./assets/nav-skills-light.svg" height="34" alt="MY SKILLS"></picture></a>
   <a href="https://x.com/glitterpixely"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-x-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-x-light.svg"><img src="./assets/nav-x-light.svg" height="34" alt="X · @GLITTERPIXELY"></picture></a>
   <a href="https://www.instagram.com/glitterpixely"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-ig-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-ig-light.svg"><img src="./assets/nav-ig-light.svg" height="34" alt="INSTAGRAM"></picture></a>
-  <a href="https://www.tiktok.com/@glitterpixely"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/nav-tt-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/nav-tt-light.svg"><img src="./assets/nav-tt-light.svg" height="34" alt="TIKTOK"></picture></a>
 </p>
 
 <p align="center">
@@ -33,78 +32,54 @@ Most of my studio time goes into continuous-action blocking, style-locked visual
 <tr>
 <td width="50%" valign="top">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-01-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-01-light.svg"><img src="./assets/skill-01-light.svg" width="38" height="24" align="absmiddle" alt="01"></picture> **[seedance-25](https://github.com/glitterpixely/seedance-25)**
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-01-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-01-light.svg"><img src="./assets/skill-01-light.svg" width="38" height="24" align="absmiddle" alt="01"></picture> **seedance-25** &nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-soon-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-soon-light.svg"><img src="./assets/badge-soon-light.svg" height="20" align="absmiddle" alt="Coming soon"></picture>
 
 Direct 4–30s & 180s Long Video multi-shot scenes with up to 50 `@` asset references, 180° stage maps, `8n+1` edits, and a bilingual Python linter.
 
-```sh
-npx skills add glitterpixely/seedance-25
-```
-
 </td>
 <td width="50%" valign="top">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-02-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-02-light.svg"><img src="./assets/skill-02-light.svg" width="38" height="24" align="absmiddle" alt="02"></picture> **[h3-prompt-writing](https://github.com/glitterpixely/h3-prompt-writing)**
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-02-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-02-light.svg"><img src="./assets/skill-02-light.svg" width="38" height="24" align="absmiddle" alt="02"></picture> **h3-prompt-writing** &nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-soon-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-soon-light.svg"><img src="./assets/badge-soon-light.svg" height="20" align="absmiddle" alt="Coming soon"></picture>
 
 Surface-aware MiniMax H3 (Hailuo 3.0) audiovisual prompting with Context-IR, dense motion design, delta edits, and a black-box Python validator.
 
-```sh
-npx skills add glitterpixely/h3-prompt-writing
-```
-
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-03-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-03-light.svg"><img src="./assets/skill-03-light.svg" width="38" height="24" align="absmiddle" alt="03"></picture> **[kling-45-prompting](https://github.com/glitterpixely/kling-45-prompting)**
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-03-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-03-light.svg"><img src="./assets/skill-03-light.svg" width="38" height="24" align="absmiddle" alt="03"></picture> **kling-45-prompting** &nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-soon-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-soon-light.svg"><img src="./assets/badge-soon-light.svg" height="20" align="absmiddle" alt="Coming soon"></picture>
 
 Kling 4.5 Preview, 4.0 & Flash video directing: 3–45s narratives, Reference Sheets, zero-`"anime"` style locks, 10 Multi-Keyframes, and spatial audits.
 
-```sh
-npx skills add glitterpixely/kling-45-prompting
-```
-
 </td>
 <td width="50%" valign="top">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-04-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-04-light.svg"><img src="./assets/skill-04-light.svg" width="38" height="24" align="absmiddle" alt="04"></picture> **[kling-image-4-prompting](https://github.com/glitterpixely/kling-image-4-prompting)**
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-04-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-04-light.svg"><img src="./assets/skill-04-light.svg" width="38" height="24" align="absmiddle" alt="04"></picture> **kling-image-4-prompting** &nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-soon-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-soon-light.svg"><img src="./assets/badge-soon-light.svg" height="20" align="absmiddle" alt="Coming soon"></picture>
 
 Native 2K/4K/8K stills with literal HEX color locking, 2,000-char typography, Element Library casting, and 10-frame Series Mode storyboards.
-
-```sh
-npx skills add glitterpixely/kling-image-4-prompting
-```
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-05-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-05-light.svg"><img src="./assets/skill-05-light.svg" width="38" height="24" align="absmiddle" alt="05"></picture> **[suno-song-builder](https://github.com/glitterpixely/suno-song-builder)**
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-05-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-05-light.svg"><img src="./assets/skill-05-light.svg" width="38" height="24" align="absmiddle" alt="05"></picture> **suno-song-builder** &nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-soon-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-soon-light.svg"><img src="./assets/badge-soon-light.svg" height="20" align="absmiddle" alt="Coming soon"></picture>
 
 Original songs & scores for Suno v6 (`v6`, `v6-wild`, `v6-mini`) with a 6-stage Studio Signal Chain, 83 sonic archetypes, phonetics checks, and a linter.
-
-```sh
-npx skills add glitterpixely/suno-song-builder
-```
 
 </td>
 <td width="50%" valign="top">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-06-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-06-light.svg"><img src="./assets/skill-06-light.svg" width="38" height="24" align="absmiddle" alt="06"></picture> **[minimax-music-30](https://github.com/glitterpixely/minimax-music-30)**
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-06-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/skill-06-light.svg"><img src="./assets/skill-06-light.svg" width="38" height="24" align="absmiddle" alt="06"></picture> **minimax-music-30** &nbsp;<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/badge-soon-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/badge-soon-light.svg"><img src="./assets/badge-soon-light.svg" height="20" align="absmiddle" alt="Coming soon"></picture>
 
 Strict `Caption ≠ Lyrics` songwriting for MiniMax Music 3.0 with 1,000 bilingual genre templates (`100 genres × 10`), API payloads, and a Python linter.
-
-```sh
-npx skills add glitterpixely/minimax-music-30
-```
 
 </td>
 </tr>
 </table>
 
-[Browse all repositories](https://github.com/glitterpixely?tab=repositories)
+*Public releases launching soon — follow on [X](https://x.com/glitterpixely) for drop announcements.*
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-desks-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icon-desks-light.svg"><img src="./assets/icon-desks-light.svg" width="26" height="26" align="absmiddle" alt=""></picture> Studio desks & craft
 
@@ -134,7 +109,7 @@ npx skills add glitterpixely/minimax-music-30
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/icon-sayhi-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./assets/icon-sayhi-light.svg"><img src="./assets/icon-sayhi-light.svg" width="26" height="26" align="absmiddle" alt=""></picture> Come say hi
 
-I share my AI films, motion experiments, music, and creative workflows on [X](https://x.com/glitterpixely), [Instagram](https://www.instagram.com/glitterpixely), and [TikTok](https://www.tiktok.com/@glitterpixely).
+I share my AI films, motion experiments, music, and creative workflows on [X](https://x.com/glitterpixely) and [Instagram](https://www.instagram.com/glitterpixely).
 
 <p align="center">
   <br />
