@@ -757,6 +757,116 @@ def build_footer(theme_name: str, t: dict[str, str]) -> str:
     )
 
 
+def build_nav_button(label: str, pal_prefix: str, icon_kind: str):
+    def _builder(theme_name: str, t: dict[str, str]) -> str:
+        w = max(116, int(len(label) * 7.2 + 48))
+        bg = t[f"{pal_prefix}_fill"]
+        shadow = t[f"{pal_prefix}_shadow"]
+        stroke = t[f"{pal_prefix}_stroke"] if theme_name == "dark" else t["outline"]
+        ink = t[f"{pal_prefix}_ink"]
+        dot = t[f"{pal_prefix}_dot"]
+        if icon_kind == "spark":
+            sm = Grid().blit(STAR_SM, 0, 0).normalized()
+            sm_rects = merge_rects(sm.on, sm.w, sm.h)
+            glyph = f'<g fill="{dot}" shape-rendering="crispEdges">{rect_elements(sm_rects, 15, 13, 2)}</g>'
+        elif icon_kind == "x":
+            glyph = (
+                f'<circle cx="18" cy="16" r="7" fill="{t["card"]}" stroke="{stroke}" stroke-width="1.1"/>'
+                f'<path d="M15.4 13.4 L20.6 18.6 M20.6 13.4 L15.4 18.6" stroke="{ink}" stroke-width="1.3" stroke-linecap="round"/>'
+            )
+        elif icon_kind == "ig":
+            glyph = (
+                f'<rect x="12" y="10" width="12" height="12" rx="3.5" fill="{t["card"]}" stroke="{stroke}" stroke-width="1.1"/>'
+                f'<circle cx="18" cy="16" r="2.6" fill="none" stroke="{ink}" stroke-width="1.2"/>'
+                f'<circle cx="21.1" cy="12.9" r="0.8" fill="{ink}"/>'
+            )
+        else:  # tt
+            glyph = (
+                f'<circle cx="18" cy="16" r="7" fill="{t["card"]}" stroke="{stroke}" stroke-width="1.1"/>'
+                f'<path d="M18.6 12.2 V17.5 A1.8 1.8 0 1 1 16.8 15.7" fill="none" stroke="{ink}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>'
+                f'<path d="M18.6 12.2 C19.5 12.2 20.5 12.9 21 13.8" fill="none" stroke="{ink}" stroke-width="1.3" stroke-linecap="round"/>'
+            )
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} 34" width="{w}" height="34" '
+            f'role="img" aria-label="{escape(label)} ({theme_name})">'
+            f'<title>{escape(label)}</title>'
+            f'<style>{COMMON_CSS}</style>'
+            f'<rect x="3" y="4" width="{w - 6}" height="28" rx="14" fill="{shadow}"/>'
+            f'<rect x="1.5" y="1.5" width="{w - 6}" height="28" rx="14" fill="{bg}" stroke="{stroke}" stroke-width="1.3"/>'
+            f'{glyph}'
+            f'<text x="{(w + 20) // 2}" y="20" text-anchor="middle" class="sans" font-size="11" font-weight="700" letter-spacing="0.6" fill="{ink}">{escape(label)}</text>'
+            f'</svg>'
+        )
+    return _builder
+
+
+def build_section_icon(kind: str):
+    def _builder(theme_name: str, t: dict[str, str]) -> str:
+        if kind == "hi":
+            bg, sh, st = t["pink_fill"], t["pink_shadow"], t["outline"]
+            art = (
+                f'<ellipse cx="11" cy="8.5" rx="2.1" ry="4.5" fill="{t["card"]}" stroke="{st}" stroke-width="1.2"/>'
+                f'<ellipse cx="17" cy="8.5" rx="2.1" ry="4.5" fill="{t["card"]}" stroke="{st}" stroke-width="1.2"/>'
+                f'<circle cx="14" cy="16.5" r="6.2" fill="{t["card"]}" stroke="{st}" stroke-width="1.2"/>'
+                f'<circle cx="12" cy="16" r="0.9" fill="{st}"/>'
+                f'<circle cx="16" cy="16" r="0.9" fill="{st}"/>'
+                f'<circle cx="10.2" cy="17.6" r="1.2" fill="{t["pink_dot"]}"/>'
+                f'<circle cx="17.8" cy="17.6" r="1.2" fill="{t["pink_dot"]}"/>'
+            )
+        elif kind == "skills":
+            bg, sh, st = t["lav_fill"], t["lav_shadow"], t["outline"]
+            art = (
+                f'<rect x="6" y="10" width="16" height="11" rx="2.5" fill="{t["pink_fill"]}" stroke="{st}" stroke-width="1.2"/>'
+                f'<path d="M6 10 L22 10 L20.8 6.5 L7.2 6.5 Z" fill="{t["butter_fill"]}" stroke="{st}" stroke-width="1.2" stroke-linejoin="round"/>'
+                f'<path d="M12.5 13 L12.5 18 L17 15.5 Z" fill="{st}"/>'
+            )
+        elif kind == "desks":
+            bg, sh, st = t["mint_fill"], t["mint_shadow"], t["outline"]
+            art = (
+                f'<rect x="6" y="7" width="7" height="6" rx="1.6" fill="{t["pink_tab"]}" stroke="{st}" stroke-width="1.1"/>'
+                f'<rect x="15" y="7" width="7" height="6" rx="1.6" fill="{t["lav_tab"]}" stroke="{st}" stroke-width="1.1"/>'
+                f'<rect x="6" y="15" width="7" height="6" rx="1.6" fill="{t["butter_tab"]}" stroke="{st}" stroke-width="1.1"/>'
+                f'<rect x="15" y="15" width="7" height="6" rx="1.6" fill="{t["card"]}" stroke="{st}" stroke-width="1.1"/>'
+            )
+        else:  # sayhi
+            bg, sh, st = t["butter_fill"], t["butter_shadow"], t["outline"]
+            art = (
+                f'<rect x="6" y="8" width="16" height="12" rx="3" fill="{t["card"]}" stroke="{st}" stroke-width="1.2"/>'
+                f'<path d="M6.5 9.5 L14 15 L21.5 9.5" fill="none" stroke="{st}" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>'
+            )
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" width="28" height="28" '
+            f'role="img" aria-label="{kind} icon ({theme_name})">'
+            f'<rect x="2.5" y="3" width="24" height="24" rx="7" fill="{sh}"/>'
+            f'<rect x="1" y="1" width="24" height="24" rx="7" fill="{bg}" stroke="{st}" stroke-width="1.2"/>'
+            f'{art}'
+            f'</svg>'
+        )
+    return _builder
+
+
+def build_skill_badge(num: str, pal_prefix: str):
+    def _builder(theme_name: str, t: dict[str, str]) -> str:
+        g = Grid().text(num, 0, 0, gap=1).normalized()
+        rects = merge_rects(g.on, g.w, g.h)
+        scale = 1.6
+        ox = round((36 - g.w * scale) / 2, 2)
+        oy = round((22 - g.h * scale) / 2, 2)
+        bg = t[f"{pal_prefix}_fill"]
+        sh = t[f"{pal_prefix}_shadow"]
+        st = t[f"{pal_prefix}_stroke"] if theme_name == "dark" else t["outline"]
+        ink = t[f"{pal_prefix}_ink"]
+        return (
+            f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 24" width="38" height="24" '
+            f'role="img" aria-label="Skill {num} ({theme_name})">'
+            f'<rect x="2.5" y="2.5" width="34" height="20" rx="6" fill="{sh}"/>'
+            f'<rect x="1" y="1" width="34" height="20" rx="6" fill="{bg}" stroke="{st}" stroke-width="1.2"/>'
+            f'<g fill="{ink}" shape-rendering="crispEdges">{rect_elements(rects, ox, oy, scale)}</g>'
+            f'</svg>'
+        )
+    return _builder
+
+
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     builders = {
@@ -766,6 +876,20 @@ def main() -> None:
         "notes": build_notes,
         "cta-x": build_cta_x,
         "footer": build_footer,
+        "nav-skills": build_nav_button("MY SKILLS", "pink", "spark"),
+        "nav-x": build_nav_button("X · @GLITTERPIXELY", "lav", "x"),
+        "nav-ig": build_nav_button("INSTAGRAM", "mint", "ig"),
+        "nav-tt": build_nav_button("TIKTOK", "butter", "tt"),
+        "icon-hi": build_section_icon("hi"),
+        "icon-skills": build_section_icon("skills"),
+        "icon-desks": build_section_icon("desks"),
+        "icon-sayhi": build_section_icon("sayhi"),
+        "skill-01": build_skill_badge("01", "pink"),
+        "skill-02": build_skill_badge("02", "lav"),
+        "skill-03": build_skill_badge("03", "mint"),
+        "skill-04": build_skill_badge("04", "butter"),
+        "skill-05": build_skill_badge("05", "lav"),
+        "skill-06": build_skill_badge("06", "butter"),
     }
     generated: list[Path] = []
     for name, fn in builders.items():
